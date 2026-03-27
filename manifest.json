@@ -1,0 +1,17 @@
+{
+  "short_name": "MUVI+",
+  "name": "MUVI+ Colección de Cine",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2503/2503508.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#f0f0f0",
+  "display": "standalone",
+  "scope": "/",
+  "theme_color": "#fbff00"
+}

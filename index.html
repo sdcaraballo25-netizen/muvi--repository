@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MUVI+ | Colección de Cine</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#fbff00">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+<script>
+  // Registro del Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+
+</head>
+
+<body>
+
+    <div id="toastContainer"></div>
+
+
+
+    <div id="content-wrapper">
+
+        <header id="mainHeader">
+
+            <div class="header-user">
+
+                <h1>MUVI+</h1>
+
+                <div id="movieCount">0 Películas</div>
+
+            </div>
+
+        </header>
+
+
+
+        <main>
+
+            <div id="emptyMessage" class="empty-state">
+
+                <p>Tu colección de cine comienza aquí.</p>
+
+            </div>
+
+            <div id="moviesGrid"></div>
+
+        </main>
+
+    </div>
+
+
+
+    <button id="toggleFormBtn" class="floating-btn"><span>+</span></button>
+
+
+
+    <div id="viewSection" class="modal-overlay hidden">
+
+        <div class="modal-content detail-view">
+
+            <button id="closeView" class="close-btn">&times;</button>
+
+            <div class="detail-container">
+
+                <div id="detailPoster" class="detail-poster"></div>
+
+                <div class="detail-info">
+
+                    <h2 id="detailTitle"></h2>
+
+                    <div id="detailStars" class="stars-display-large"></div>
+
+                    <p id="detailQuote"></p>
+
+                    <div class="extra-info-container">
+
+                        <span id="detailYear"></span>
+
+                        <span id="detailDirector"></span>
+
+                    </div>
+
+                    <div class="detail-actions">
+
+                        <button id="editFromView" class="btn-edit-main">EDITAR INFORMACIÓN</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="inputSection" class="modal-overlay hidden">
+
+        <div class="modal-content">
+
+            <h2 id="modalTitle">NUEVA PELÍCULA</h2>
+
+            <input type="text" id="movieTitle" placeholder="TÍTULO (OBLIGATORIO)" maxlength="100">
+
+            <input type="text" id="movieQuote" placeholder="FRASE (OPCIONAL)" maxlength="200">
+
+            
+
+            <div class="opcionales">
+
+                <input type="text" id="movieYear" placeholder="AÑO (OPCIONAL)" maxlength="4">
+
+                <input type="text" id="movieDirector" placeholder="DIRECTOR (OPCIONAL)" maxlength="100">
+
+            </div>
+
+
+
+            <div class="image-group">
+
+                <p class="group-label">PÓSTER DE LA PELÍCULA (OPCIONAL)</p>
+
+                <input type="text" id="moviePosterUrl" placeholder="PEGAR URL DE IMAGEN">
+
+                <div class="divider-text">o también</div>
+
+                <label for="moviePosterFile" class="file-label" id="fileLabel">
+
+                    <i class="fa-solid fa-upload"></i> <span id="fileName">SUBIR ARCHIVO LOCAL</span>
+
+                </label>
+
+                <input type="file" id="moviePosterFile" accept="image/*" style="display:none">
+
+            </div>
+
+
+
+            <div class="star-rating">
+
+                <span class="star" data-value="1">★</span>
+
+                <span class="star" data-value="2">★</span>
+
+                <span class="star" data-value="3">★</span>
+
+                <span class="star" data-value="4">★</span>
+
+                <span class="star" data-value="5">★</span>
+
+            </div>
+
+          
+
+            <div class="modal-actions">
+
+                <button id="addMovie">Guardar</button>
+
+                <button id="cancel" class="btn-secondary">Cancelar</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <div id="deleteModal" class="modal-overlay hidden">
+
+        <div class="modal-content delete-confirm">
+
+            <h2>¿ELIMINAR OBRA?</h2>
+
+            <p>Esta acción es definitiva.</p>
+
+            <div class="modal-actions">
+
+                <button id="confirmDelete" class="btn-danger">SÍ, BORRAR</button>
+
+                <button id="cancelDelete" class="btn-secondary">NO, ESPERA</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
